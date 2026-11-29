@@ -312,7 +312,7 @@ async function block(title, path, render, r){
   const el=document.createElement('section'); el.className='card'; el.innerHTML=`<h2>${title}</h2><p class="muted">Cargando…</p>`;
   document.getElementById('panel').appendChild(el);
   try{ const d=await ree(path, r||range(state.period)); el.innerHTML=`<h2>${title}</h2>`+(d.length?render(d):'<p class="muted">Sin datos para este periodo.</p>'); }
-  catch(e){ el.innerHTML=`<h2>${title}</h2><p class="muted">No disponible para este periodo (${esc(e.message)}).</p>`; }
+  catch(e){ el.innerHTML=`<h2>${title}</h2><p class="muted">${/HTTP 502/.test(e.message) ? 'REData aún no ha publicado este dato. Aparecerá aquí en cuanto esté disponible (HTTP 502).' : `No disponible para este periodo (${esc(e.message)}).`}</p>`; }
 }
 // Mix de ESIOS, o null si falla o el dato es antiguo. Compartido por el semáforo, el indicador y Generación.
 function esiosMix(){
